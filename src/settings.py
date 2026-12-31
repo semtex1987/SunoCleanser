@@ -36,8 +36,6 @@ def default_settings() -> Dict[str, Any]:
         "preset": "original",
         "params": {},
         "custom_presets": {},
-        "output_dir": "out",
-        "last_dir": "",
         "show_advanced": False,
     }
 

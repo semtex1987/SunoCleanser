@@ -13,4 +13,4 @@ Están en `.gitignore`. Si aparecen en `git status`, no las añadas al stage.
 
 ## Qué sí versionar
 
-Código en `src/`, documentación en `docs/`, README, `environment.yml`, tests, lanzadores acordados (`*.bat`, `*.sh` del proyecto).
+Código en `src/`, documentación en `docs/`, README, `environment.yml`, tests, `Dockerfile` y `compose.yaml`.

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>SunoCleanser</title>
+<link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/style.css">
+<script src="/static/app.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <h1>SunoCleanser</h1>
+  <div class="lang" role="group" data-aria="tip.language">
+    <button type="button" data-lang="en" lang="en">English</button>
+    <button type="button" data-lang="es" lang="es">Español</button>
+  </div>
+</header>
+
+<p class="banner" id="offline" role="alert" hidden data-t="offline"></p>
+
+<main id="main" hidden>
+  <form class="setup" id="setup" novalidate>
+    <section aria-labelledby="input-heading">
+      <h2 id="input-heading" data-t="input"></h2>
+      <div class="drop" id="drop">
+        <button type="button" id="browse" data-t="browse"></button>
+        <span id="drop-hint"></span>
+        <input type="file" id="picker" multiple hidden accept="audio/*,.wav,.flac,.aif,.aiff,.ogg,.mp3">
+      </div>
+      <ul class="files" id="files"></ul>
+      <label class="check"><input type="checkbox" id="tag"> <span data-t="tag_preset"></span></label>
+    </section>
+
+    <section aria-labelledby="settings-heading">
+      <h2 id="settings-heading" data-t="settings"></h2>
+      <div class="preset">
+        <label for="preset" data-t="preset"></label>
+        <select id="preset"></select>
+        <span class="modified" id="modified" data-t="modified"></span>
+        <div class="preset-actions">
+          <button type="button" class="quiet" id="reset" data-t="reset"></button>
+          <button type="button" class="quiet" id="save" data-t="save_preset"></button>
+          <button type="button" class="quiet" id="delete" data-t="delete_preset"></button>
+        </div>
+      </div>
+      <div id="basic"></div>
+      <label class="check"><input type="checkbox" id="advanced"> <span data-t="advanced"></span></label>
+      <div id="advanced-params" hidden></div>
+    </section>
+
+    <div class="run">
+      <button type="submit" class="primary" id="process"></button>
+      <p class="message" id="message" role="alert"></p>
+    </div>
+  </form>
+
+  <section class="results" aria-labelledby="results-heading">
+    <div class="results-head">
+      <h2 id="results-heading" data-t="results"></h2>
+      <a id="download-all" href="/api/download" data-t="download_all" hidden></a>
+    </div>
+    <p class="empty" id="empty" data-t="results_empty"></p>
+    <ul id="jobs"></ul>
+  </section>
+</main>
+
+<p class="sr-only" id="announce" role="status"></p>
+
+<dialog id="dialog">
+  <form method="dialog">
+    <label id="dialog-text" for="dialog-input"></label>
+    <input id="dialog-input" maxlength="60" autocomplete="off">
+    <div class="dialog-actions">
+      <button type="button" class="quiet" id="dialog-cancel" data-t="cancel"></button>
+      <button type="submit" value="ok" class="primary" id="dialog-ok"></button>
+    </div>
+  </form>
+</dialog>
+</body>
+</html>

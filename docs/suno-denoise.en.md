@@ -16,7 +16,7 @@ Reduce radio-style hiss and artificial saturation texture typical of Suno export
 
 ## Parameters
 
-All of these are in `ProcessingParams` (`src/suno/params.py`), exposed in the GUI and as CLI flags. Defaults reproduce v1 exactly.
+All of these are in `ProcessingParams` (`src/suno/params.py`), exposed in the web interface and as CLI flags. Defaults reproduce v1 exactly.
 
 | Parameter | Default | What it does |
 |-----------|---------|--------------|
@@ -66,7 +66,7 @@ In double precision, the phase-cancel mix must match the denoised signal; the re
 
 ## Tuning
 
-Every report includes `band_removal_db`, and the GUI prints it after each file, so you can compare settings by numbers as well as by ear. Tick **Add preset to file names** to keep A/B renders side by side.
+Every report includes `band_removal_db`, and the web interface charts it for each file, so you can compare settings by numbers as well as by ear. Tick **Add preset to file names** to keep A/B renders side by side.
 
 - **Top end dull or sliced off:** lower `high_band_strength` (0.5–0.7), then `max_attenuation_db` (4–5 dB), or set `top_protect_hz` (15000–16000) to leave the air band alone.
 - **Too much overall:** lower `mix` or `oversubtraction`.

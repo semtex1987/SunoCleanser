@@ -1,7 +1,7 @@
 """
 Processing parameters, their valid ranges, and presets.
 
-PARAM_SPECS is the single source of truth for ranges/steps; the CLI and GUI
+PARAM_SPECS is the single source of truth for ranges/steps; the CLI and web interface
 both build their controls from it.
 """
 
