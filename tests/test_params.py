@@ -7,7 +7,7 @@ import pytest
 import soundfile as sf
 
 from src.cli import build_parser, resolve_params
-from src.gui.i18n import STRINGS
+from src.web.i18n import STRINGS
 from src.settings import load_settings, save_settings
 from src.suno.gain_mask import band_strength
 from src.suno.params import BUILTIN_PRESETS, PARAM_SPECS, ProcessingParams, preset_params

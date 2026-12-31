@@ -1,0 +1,22 @@
+services:
+  sunocleanser:
+    build: .
+    image: sunocleanser
+    restart: unless-stopped
+    init: true
+    ports:
+      # Reachable from your network. Use "127.0.0.1:8080:8080" for this machine only.
+      - "${SUNOCLEANSER_PORT:-8080}:8080"
+    environment:
+      # Set a password before exposing this beyond a network you trust.
+      SUNOCLEANSER_PASSWORD: ${SUNOCLEANSER_PASSWORD:-}
+      SUNOCLEANSER_MAX_UPLOAD_MB: ${SUNOCLEANSER_MAX_UPLOAD_MB:-500}
+      SUNOCLEANSER_WORKERS: ${SUNOCLEANSER_WORKERS:-1}
+      SUNOCLEANSER_RETENTION_DAYS: ${SUNOCLEANSER_RETENTION_DAYS:-0}
+    volumes:
+      - data:/data
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  data:

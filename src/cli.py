@@ -40,7 +40,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--preset",
         default=DEFAULT_PRESET,
-        help="Built-in (%s) or a custom preset saved from the GUI. Flags below override it."
+        help="Built-in (%s) or a custom preset saved from the web interface. Flags below override it."
         % ", ".join(BUILTIN_PRESETS),
     )
     parser.add_argument("--list-presets", action="store_true", help="Print presets and exit")

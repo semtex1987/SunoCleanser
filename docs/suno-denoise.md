@@ -16,7 +16,7 @@ Reducir estática tipo radio y textura de saturación artificial típica de expo
 
 ## Parámetros
 
-Todos están en `ProcessingParams` (`src/suno/params.py`) y se exponen en la GUI y como opciones de la CLI. Los valores por defecto reproducen la v1 exactamente.
+Todos están en `ProcessingParams` (`src/suno/params.py`) y se exponen en la interfaz web y como opciones de la CLI. Los valores por defecto reproducen la v1 exactamente.
 
 | Parámetro | Defecto | Qué hace |
 |-----------|---------|----------|
@@ -66,7 +66,7 @@ En aritmética de doble precisión, la mezcla por cancelación de fase debe coin
 
 ## Afinado
 
-Cada informe incluye `band_removal_db` y la GUI lo muestra tras cada archivo, así que puedes comparar ajustes con números además de con el oído. Marca **Añadir preajuste al nombre** para conservar versiones A/B lado a lado.
+Cada informe incluye `band_removal_db` y la interfaz web lo muestra en cada archivo, así que puedes comparar ajustes con números además de con el oído. Marca **Añadir preajuste al nombre** para conservar versiones A/B lado a lado.
 
 - **Agudos apagados o recortados:** baja `high_band_strength` (0,5–0,7), luego `max_attenuation_db` (4–5 dB), o fija `top_protect_hz` (15000–16000) para no tocar la banda de aire.
 - **Demasiado en general:** baja `mix` u `oversubtraction`.
