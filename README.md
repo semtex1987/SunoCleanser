@@ -1,7 +1,5 @@
 # sunocleanser
 
-**Language:** [Español](README.md) · [English](README.en.md)
-
 Cleans Suno WAV exports with adaptive spectral denoise, phase-cancel verification, and two 24-bit output files.
 
 Uses a process as posted in Reddit by u/Cookienomster45. May your god keep you in any kind of eternal feast of heroes.
