@@ -1,14 +1,14 @@
 # sunocleanser
 
-**Idioma:** [Español](README.md) · [English](README.en.md)
+**Language:** [Español](README.md) · [English](README.en.md)
 
-Limpia exportaciones WAV de Suno con denoise espectral adaptativo, cancelación de fase de verificación y dos archivos de salida en 24-bit.
+Cleans Suno WAV exports with adaptive spectral denoise, phase-cancel verification, and two 24-bit output files.
 
-Usa una líea de proceso posteada en Reddit por u/Cookienomster45, a quien su dios guarda silla fija en el banquete de los héroes.
+Uses a process as posted in Reddit by u/Cookienomster45. May your god keep you in any kind of eternal feast of heroes.
 
-**Interfaz web** (español/inglés, en Docker) y **CLI** para scripts o automatización. El DSP vive en `process_suno_wav()`; la interfaz no duplica lógica.
+**Web interface** (English/Spanish, runs in Docker) and **CLI** for scripts or automation. DSP lives in `process_suno_wav()`; the UI does not duplicate processing logic.
 
-## Inicio rápido (Docker)
+## Quick start (Docker)
 
 ```bash
 git clone https://github.com/semtex1987/SunoCleanser.git
@@ -16,79 +16,79 @@ cd SunoCleanser
 docker compose up -d --build
 ```
 
-Abre <http://localhost:8080>, o `http://<dirección del servidor>:8080` desde otro dispositivo.
+Open <http://localhost:8080>, or `http://<server address>:8080` from another device.
 
-**Memoria:** una pista estéreo de 4 minutos a 48 kHz necesita unos 3,5 GB mientras se procesa, y cada proceso adicional necesita otro tanto. Las pistas más largas, una FFT mayor o un salto menor necesitan más. Si falta memoria, ese archivo falla con un mensaje y el servidor sigue funcionando.
+**Memory:** a 4-minute stereo track at 48 kHz needs about 3.5 GB while it is being processed, and each extra worker needs the same again. Longer tracks, a larger FFT size or a smaller hop size need more. If memory runs out, that file fails with a message and the server keeps running.
 
-### Configuración
+### Configuration
 
-Define estas variables en un archivo `.env` junto a `compose.yaml` y ejecuta de nuevo `docker compose up -d`:
+Set these in a `.env` file next to `compose.yaml`, then run `docker compose up -d` again:
 
-| Variable | Por defecto | Para qué sirve |
-|----------|-------------|----------------|
-| `SUNOCLEANSER_PORT` | `8080` | Puerto que se abre en el navegador |
-| `SUNOCLEANSER_PASSWORD` | ninguna | Pide esta contraseña (con cualquier usuario) |
-| `SUNOCLEANSER_MAX_UPLOAD_MB` | `500` | Tamaño máximo por archivo |
-| `SUNOCLEANSER_WORKERS` | `1` | Archivos que se procesan a la vez |
-| `SUNOCLEANSER_RETENTION_DAYS` | `0` | Borra los resultados tras estos días; `0` los conserva hasta que los elimines |
+| Variable | Default | Purpose |
+|----------|---------|---------|
+| `SUNOCLEANSER_PORT` | `8080` | Port to open in the browser |
+| `SUNOCLEANSER_PASSWORD` | none | Ask for this password (any user name) |
+| `SUNOCLEANSER_MAX_UPLOAD_MB` | `500` | Largest file accepted |
+| `SUNOCLEANSER_WORKERS` | `1` | Files processed at the same time |
+| `SUNOCLEANSER_RETENTION_DAYS` | `0` | Delete results after this many days; `0` keeps them until you delete them |
 
-**Acceso:** por defecto no hay inicio de sesión, y cualquiera que llegue al puerto puede usar la app y escuchar los resultados. Define `SUNOCLEANSER_PASSWORD` si no confías en toda la red. Antes de exponerla a internet, ponla además detrás de un proxy inverso con HTTPS, porque si no la contraseña viaja sin cifrar. El proxy debe permitir subidas de hasta `SUNOCLEANSER_MAX_UPLOAD_MB`.
+**Access:** by default there is no login, and anyone who can reach the port can use the app and hear the results. Set `SUNOCLEANSER_PASSWORD` if you don't trust everyone on the network. Before exposing it to the internet, also put it behind a reverse proxy with HTTPS, because the password is otherwise sent unencrypted. The proxy must allow uploads as large as `SUNOCLEANSER_MAX_UPLOAD_MB`.
 
-**Datos:** los resultados, los preajustes propios y los ajustes están en el volumen `data` y se conservan al reiniciar o actualizar. Para usar una carpeta del host, cambia `data:/data` por `./data:/data` y da permiso de escritura al usuario 1000 (`sudo chown 1000:1000 data`).
+**Data:** results, custom presets and settings live in the `data` volume and survive restarts and upgrades. To use a folder on the host instead, replace `data:/data` with `./data:/data` and make that folder writable by user 1000 (`sudo chown 1000:1000 data`).
 
-## Uso
+## Using it
 
-1. **English / Español** (arriba a la derecha) cambia el idioma de la interfaz.
-2. **Elegir archivos** o suéltalos en la página (WAV, FLAC, AIFF, OGG, MP3). Edita el nombre con el que se guarda cada uno.
-3. Opcional: marca **Añadir preajuste al nombre** para comparar ajustes lado a lado.
-4. Elige un **preajuste** y mueve los deslizadores (**?** explica cada uno). **Mostrar ajustes avanzados** muestra el resto.
-5. **Procesar**. Puedes cerrar la página mientras tanto; el servidor sigue trabajando.
-6. Escucha la pista limpia y el ruido eliminado, y descárgalos uno a uno o todos juntos en un .zip. El medidor muestra cuánta energía se eliminó en cada banda de frecuencia, para ver de un vistazo si se están recortando los agudos.
+1. **English / Español** (top right) switches the interface language.
+2. **Choose files** or drop them on the page (WAV, FLAC, AIFF, OGG, MP3). Edit the name under which each one is saved.
+3. Optionally tick **Add preset to file names** to compare different settings side by side.
+4. Pick a **preset** and adjust the sliders (**?** explains each one). **Show advanced settings** reveals the rest.
+5. **Process**. You can close the page meanwhile; the server keeps working.
+6. Listen to the clean track and the removed noise, and download them one by one or all together as a .zip. The meter shows how much energy was removed in each frequency band, so you can see at a glance whether the top end is being cut.
 
-Los archivos siguen en la lista tras procesarlos, así que puedes cambiar los ajustes y repetir sin volver a subirlos. Las subidas se borran del servidor un día después de su último uso.
+Files stay in the list after processing, so you can change the settings and process them again without uploading. Uploads are deleted from the server a day after their last use.
 
-### Ajustes y preajustes
+### Settings and presets
 
-| Preajuste | Carácter |
-|-----------|----------|
-| Original (v1) | El algoritmo original, idéntico bit a bit a la v1 |
-| Suave | Mismo enfoque, más ligero; los agudos no pierden más que los medios |
-| Transparente | Muy ligero; por encima de 15 kHz no se toca |
-| Fuerte | Más agresivo con el siseo en generaciones muy “efervescentes” |
+| Preset | Character |
+|--------|-----------|
+| Original (v1) | The original algorithm, bit-identical to v1 |
+| Gentle | Same approach, lighter; highs lose no more than mids |
+| Transparent | Very light; the top end above 15 kHz is left alone |
+| Strong | Harder on hiss for very fizzy generations |
 
-Al mover cualquier deslizador el preajuste se marca **(modificado)**. **Guardar como…** guarda tus ajustes como preajuste propio (★), **Restablecer** vuelve al preajuste elegido y **Eliminar** borra un preajuste propio. El idioma, los últimos ajustes y los preajustes propios se recuerdan en el servidor y los comparten todos los que lo usan.
+Changing any slider marks the preset **(modified)**. **Save as…** stores your settings as a custom preset (★), **Reset** returns to the selected preset, **Delete** removes a custom preset. Language, last settings and custom presets are remembered on the server and shared by everyone who uses it.
 
-**¿Agudos apagados?** Por orden: baja **Intensidad en agudos**, baja **Reducción máxima** o activa **Proteger agudos por encima de** (p. ej. 15–16 kHz). **Intensidad del efecto** lo suaviza todo a la vez. Ver [docs/suno-denoise.md](docs/suno-denoise.md#afinado) para el detalle de cada control.
+**Top end sounding dull?** In order: lower **High band strength**, lower **Max reduction**, or turn on **Protect top end above** (e.g. 15–16 kHz). **Effect amount** backs everything off at once. See [docs/suno-denoise.en.md](docs/suno-denoise.en.md#tuning) for what each control does.
 
-## Archivos que genera
+## Generated files
 
-| Archivo | Qué es |
-|---------|--------|
-| `{título} - Phase Cancelled Clean.wav` | Versión limpia (usar en el mix) |
-| `{título} - Removed Noise.wav` | Solo lo restado (diagnóstico) |
-| `{título}.report.json` | Parámetros, eliminación por banda, picos, verificación de fase |
+| File | Purpose |
+|------|---------|
+| `{title} - Phase Cancelled Clean.wav` | Clean version (use in your mix) |
+| `{title} - Removed Noise.wav` | Subtracted content only (diagnostics) |
+| `{title}.report.json` | Parameters, per-band removal, peaks, phase verification |
 
-Los informes JSON usan **nombres de archivo**, no rutas absolutas de tu PC.
+JSON reports use **file names only**, not absolute paths on your machine.
 
 ## CLI
 
-Instala antes Python 3.9+ y las dependencias (ver [Sin Docker](#sin-docker)).
+Install Python 3.9+ and the dependencies first (see [Without Docker](#without-docker)).
 
 ```powershell
-python -m src.cli "C:\ruta\cancion.wav" --out-dir out --title "Mi tema"
+python -m src.cli "C:\path\to\song.wav" --out-dir out --title "My track"
 ```
 
-Sin `--out-dir`, los WAV se escriben junto al archivo de entrada; el informe sigue la misma regla que en la ayuda (`python -m src.cli -h`).
+Without `--out-dir`, WAVs are written next to the input file; see `python -m src.cli -h` for report placement.
 
-Cada ajuste tiene su opción, aplicada sobre `--preset` (por defecto `original`). Los preajustes propios guardados en la interfaz web también funcionan aquí si ambos usan el mismo archivo de ajustes (`SUNOCLEANSER_SETTINGS`, por defecto `~/.sunocleanser/settings.json`):
+Every setting has a flag, applied on top of `--preset` (default `original`). Custom presets saved in the web interface work here too, if both use the same settings file (`SUNOCLEANSER_SETTINGS`, by default `~/.sunocleanser/settings.json`):
 
 ```bash
-python -m src.cli cancion.wav --preset gentle --top-protect-hz 16000
+python -m src.cli song.wav --preset gentle --top-protect-hz 16000
 python -m src.cli *.wav --out-dir out --high-band-strength 0.5 --max-attenuation-db 4
 python -m src.cli --list-presets
 ```
 
-## Sin Docker
+## Without Docker
 
 ```bash
 python3 -m venv venv
@@ -96,7 +96,7 @@ venv/bin/pip install -r requirements.txt
 venv/bin/python -m src.web
 ```
 
-O con conda: `conda env create -f environment.yml`, `conda activate sunocleanser`, `python -m src.web`. Así solo escucha en este equipo (`SUNOCLEANSER_HOST=0.0.0.0` lo abre a la red) y guarda los resultados en `out/web/` (se cambia con `SUNOCLEANSER_DATA`).
+Or with conda: `conda env create -f environment.yml`, `conda activate sunocleanser`, `python -m src.web`. This listens on this computer only (`SUNOCLEANSER_HOST=0.0.0.0` opens it to the network) and stores results in `out/web/` (change it with `SUNOCLEANSER_DATA`).
 
 ## Tests
 
@@ -105,9 +105,7 @@ pip install pytest httpx
 python -m pytest tests/ -q
 ```
 
-## Documentación
+## Documentation
 
-- [docs/suno-denoise.md](docs/suno-denoise.md) — método DSP
-- [docs/architecture.md](docs/architecture.md) — módulos y servidor web
-
-(English: [README.en.md](README.en.md), [suno-denoise.en.md](docs/suno-denoise.en.md), [architecture.en.md](docs/architecture.en.md))
+- [docs/suno-denoise.en.md](docs/suno-denoise.en.md) — DSP method
+- [docs/architecture.en.md](docs/architecture.en.md) — modules and web server
